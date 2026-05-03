@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e293b;
 }
 
 @theme inline {
@@ -12,15 +12,64 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes ledgerIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ledger-entry {
+  animation: ledgerIn 0.35s ease-out forwards;
+}
+
+@keyframes criticalPulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.85); }
+}
+.dot-critical {
+  animation: criticalPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes plotDetailIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.plot-detail-in {
+  animation: plotDetailIn 0.2s ease-out forwards;
+}
+
+/* Dot-grid background for neural aesthetic */
+.neural-bg {
+  background-image: radial-gradient(rgba(0, 0, 153, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Recommendation flash on new rec */
+@keyframes recFlash {
+  0%   { background: rgba(0, 0, 153, 0.06); }
+  100% { background: transparent; }
+}
+.rec-flash {
+  animation: recFlash 0.8s ease-out forwards;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
 }
